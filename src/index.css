@@ -1,3 +1,41 @@
 @import "tailwindcss";
 @theme { --color-obsidian:#080a0d; --color-graphite:#10151c; --color-navy:#0c1d33; --color-executive:#124da8; --color-silver:#a8afba; --color-platinum:#f1f3f5; --font-display:Georgia,'Times New Roman',serif; }
-html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:#080a0d;color:#f1f3f5;font-family:Arial,sans-serif} button,a{-webkit-tap-highlight-color:transparent} button{cursor:pointer} :focus-visible{outline:2px solid #80b5ff;outline-offset:4px} .hero-bg{background:linear-gradient(120deg,transparent 53%,#0c1d33 53%,#111923 72%,transparent 72%),radial-gradient(ellipse at 78% 60%,#193457,#080a0d 65%)} dialog::backdrop{background:#000b;backdrop-filter:blur(5px)} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:#080a0d;color:#f1f3f5;font-family:Arial,sans-serif} button,a{-webkit-tap-highlight-color:transparent} button{cursor:pointer} :focus-visible{outline:2px solid #80b5ff;outline-offset:4px} .hero-bg {
+  background:
+    radial-gradient(ellipse at 78% 46%, #5a4939 0%, transparent 52%),
+    linear-gradient(115deg, #080a0d 28%, #1b1918 100%);
+} dialog::backdrop{background:#000b;backdrop-filter:blur(5px)} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.hero-portrait {
+  border-radius: 50%;
+  padding: 8px;
+  border: 1px solid #e1c6a080;
+  background: linear-gradient(145deg, #d9bd9455, #151313 60%, #bd986440);
+  box-shadow: 0 0 0 12px #e1c6a012, 0 24px 64px #0009;
+}
+
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e3cba9;
+  border-radius: 0.25rem;
+  background: #e3cba9;
+  color: #1a1410;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 180ms ease;
+}
+
+.hero-action:hover {
+  background: #f4e3cb;
+}
+
+@media (width < 48rem) {
+  .hero-bg {
+    background:
+      radial-gradient(ellipse at 50% 77%, #574635 0%, transparent 46%),
+      #080a0d;
+  }
+}
