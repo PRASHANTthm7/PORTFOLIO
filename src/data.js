@@ -7,6 +7,7 @@ export const profile = {
 export const projects = [
   {
     "id": "dlite",
+    "summary": "Real-time chat with group conversations, video calls and an AI assistant.",
     "title": "D-Lite",
     "category": "Real-time communication",
     "image": "assets/d-lite.jpg",
@@ -29,6 +30,7 @@ export const projects = [
   },
   {
     "id": "sales",
+    "summary": "Drafts tailored outreach emails from job listings and portfolio links.",
     "title": "SalesScribe AI",
     "category": "AI · Sales automation",
     "description": "Turn a job posting into a tailored outreach email with examples of work relevant to the role.",
@@ -47,6 +49,7 @@ export const projects = [
   },
   {
     "id": "stock",
+    "summary": "A forecasting prototype exploring stock returns and volatility.",
     "title": "StockVision AI",
     "category": "Machine learning · Prototype",
     "image": "assets/forecast.svg",
@@ -67,6 +70,7 @@ export const projects = [
   },
   {
     "id": "blog",
+    "summary": "Separate services for blog posts, comments and user accounts.",
     "title": "Blog Microservices",
     "category": "Backend development",
     "description": "A blogging project that separates user accounts, posts and comments into independently running services.",
@@ -84,6 +88,7 @@ export const projects = [
   },
   {
     "id": "clean",
+    "summary": "A dashboard concept to flag missing values, duplicates and outliers.",
     "title": "DataClean AI",
     "category": "Data quality · Concept",
     "description": "I designed a dashboard concept for comparing data quality before and after automated cleaning.",
@@ -101,6 +106,9 @@ export const projects = [
   },
   {
     "id": "portfolio",
+    "summary": "My analytics portfolio with 3D effects and an interactive margin chart.",
+    "image": "assets/portfolio-preview.jpg",
+    "alt": "Portfolio homepage with orange portrait frame",
     "title": "Interactive Portfolio",
     "category": "Front-end development",
     "description": "This site pairs a pointer-responsive portrait with project case studies and a downloadable résumé.",

@@ -1,5 +1,5 @@
 import {experience, education, highlights} from './resume';
-import {Sun,Moon,Box,FileSpreadsheet} from 'lucide-react';
+import {BriefcaseBusiness,BookOpen,ShieldCheck,Sun,Moon,Box,FileSpreadsheet} from 'lucide-react';
 import Portrait from './Portrait';
 import React,{useState,useRef,useEffect} from 'react';
 import {ArrowUpRight,ArrowRight,Download,Menu,X,Github,Linkedin,Mail,Code2,ChartNoAxesCombined,Layers,GraduationCap,Building2,Target,Database,Braces} from 'lucide-react';
@@ -192,19 +192,48 @@ function Skills(){
   </Section>
 }
 
-const projectIcons = { sales: Mail, blog: Database, clean: FileSpreadsheet, portfolio: Layers }
+const projectIcons = { sales: Mail, blog: Database }
 
 function ProjectPreview({project}) {
   if (project.image) return <img src={asset(project.image)} alt={project.alt}
     className="aspect-video w-full bg-navy object-cover object-top" loading="lazy"/>
+  if(project.id === 'clean') return <div className="quality-preview" aria-hidden="true">
+    <strong>Data quality · Concept</strong>
+    {['Missing values','Duplicates','Outliers','Formats'].map((label,i) =>
+      <span key={label}>{label}<i style={{'--bar': [68,32,48,82][i]+'%'}}/></span>)}
+  </div>
   const Icon = projectIcons[project.id]
   return <div aria-hidden="true" className={'project-art art-' + project.id}>
     <Icon size={52} strokeWidth={1.4}/>
   </div>
 }
 
-const analysisProjects = projects.filter(p => p.id === 'stock' || p.id === 'clean')
-const softwareProjects = projects.filter(p => !analysisProjects.includes(p))
+const featuredIds = ['stock','clean','dlite','portfolio']
+const featured = featuredIds.map(id => projects.find(project => project.id === id))
+const otherProjects = projects.filter(project => !featuredIds.includes(project.id))
+
+const milestones = [
+  [ShieldCheck, 'Jul 2025', 'First internship', 'Studied network security at Unforge Academy.'],
+  [BriefcaseBusiness, 'May 2026', 'Full-stack internship', 'Completed my internship at GeeksforGeeks.'],
+  [GraduationCap, 'Jul 2026', 'B.Tech (Hons.)', 'Graduated in Computer Science and Engineering.'],
+  [BookOpen, 'Aug 2026', 'MBA at LPU', 'Started my MBA in Data Science and AI.'],
+  [ChartNoAxesCombined, 'Oct 2026', 'Financial research', 'Co-authored a study of Eternal’s financing strategy.']
+]
+
+function Milestones(){
+  return <div className="journey">
+    <p className="showcase-label">Journey &amp; Achievements</p>
+    <h2>Milestones That Matter</h2>
+    <ol>{milestones.map(([Icon,date,title,detail]) =>
+      <li key={date}>
+        <Icon aria-hidden="true" size={54}/>
+        <strong>{date}</strong>
+        <h3>{title}</h3>
+        <p>{detail}</p>
+      </li>
+    )}</ol>
+  </div>
+}
 
 function Projects(){
   const [selected,setSelected] = useState(null)
@@ -213,25 +242,23 @@ function Projects(){
     if (selected && !dialog.current.open) dialog.current.showModal()
   }, [selected])
 
+  const [expanded,setExpanded] = useState(false)
   function cards(items) {
-    return <div className="grid gap-5 sm:grid-cols-2">
+    return <div id="project-list" className="project-list">
       {items.map(p => <article key={p.id} className="flex flex-col overflow-hidden rounded-xl border border-slate-700 bg-graphite transition hover:border-blue-400">
         <button onClick={()=>setSelected(p)} aria-label={'Open ' + p.title}>
           <ProjectPreview project={p}/>
         </button>
-        <div className="flex flex-1 flex-col p-5">
-          <p className="text-xs uppercase tracking-wider text-blue-300">{p.category}</p>
-          <h3 className="mt-2 font-display text-2xl">{p.title}</h3>
-          <p className="my-3 text-sm leading-relaxed text-silver">{p.description}</p>
-          <div className="mb-5 flex flex-wrap gap-2">
-            {p.tags.map(tag=><span key={tag} className="rounded bg-slate-800 px-2 py-1 text-xs">{tag}</span>)}
+        <div className="project-copy">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3>{p.title}</h3><span className="tech-badge">{p.tags[0]}</span>
           </div>
-          <div className="mt-auto flex items-center justify-between border-t border-slate-700 pt-3 text-sm text-blue-200">
-            <button className="flex items-center gap-1 hover:text-platinum" onClick={()=>setSelected(p)}>
-              View details <ArrowUpRight size={15}/>
-            </button>
-            {p.repo && <a className="flex items-center gap-2 hover:text-platinum" href={p.repo}
-              aria-label={p.title+' on GitHub'} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>}
+          <p>{p.summary}</p>
+          <div className="mt-auto flex items-center justify-between">
+            <button className="flex items-center gap-2 text-blue-300" onClick={()=>setSelected(p)}
+              aria-label={'View details for '+p.title}>View details <ArrowRight size={15}/></button>
+            {p.repo && <a className="p-2 hover:text-blue-300" href={p.repo}
+              aria-label={p.title+' on GitHub'} target="_blank" rel="noreferrer"><Github size={19}/></a>}
           </div>
         </div>
       </article>)}
@@ -239,14 +266,20 @@ function Projects(){
   }
 
   return <Section id="projects">
+    <div className="showcase">
+      <p className="showcase-label">Featured Projects</p>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h2>Some Things I’ve Built</h2>
+        <button className="flex items-center gap-3 text-sm underline underline-offset-4"
+          aria-expanded={expanded} aria-controls="project-list" onClick={()=>setExpanded(!expanded)}>
+          {expanded ? 'Show Featured Only' : 'View All Projects'} <ArrowRight size={18}/>
+        </button>
+      </div>
+      {cards(expanded ? [...featured,...otherProjects] : featured)}
+      <Milestones/>
+    </div>
     <Heading label="CASE STUDIES">Financial analysis & business performance</Heading>
     <Research/>
-    <h3 className="mb-5 mt-10 font-display text-2xl">Market data & data quality</h3>
-    {cards(analysisProjects)}
-    <details className="mt-7 border-t border-slate-700">
-      <summary className="cursor-pointer py-5 text-blue-200">Software projects ({softwareProjects.length})</summary>
-      {cards(softwareProjects)}
-    </details>
     <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>setSelected(null)}
       onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
       className="fixed inset-0 m-auto max-h-[90vh] w-[92%] max-w-xl overflow-auto rounded-xl border border-slate-600 bg-graphite p-6 text-platinum">
@@ -254,7 +287,9 @@ function Projects(){
         <button autoFocus aria-label="Close project" className="float-right" onClick={()=>dialog.current.close()}><X/></button>
         <h2 id="project-title" className="mb-4 font-display text-2xl">{selected.title}</h2>
         {selected.image && <ProjectPreview project={selected}/>}
+        <p className="mt-4 text-sm text-blue-300">{selected.category}</p>
         <p className="my-4 text-silver">{selected.description}</p>
+        <p className="mb-4 text-sm">{selected.tags.join(' · ')}</p>
         <ul className="list-disc space-y-2 pl-5">{selected.features.map(f=><li key={f}>{f}</li>)}</ul>
         {selected.note && <p className="mt-4 text-sm text-silver">{selected.note}</p>}
         {selected.repo && <div className="mt-5"><a className={outline} href={selected.repo} target="_blank" rel="noreferrer"><Github size={16}/>View source</a></div>}
