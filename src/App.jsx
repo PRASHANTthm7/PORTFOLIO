@@ -1,13 +1,14 @@
+import {experience, education, highlights} from './resume';
 import {Box} from 'lucide-react';
 import Portrait from './Portrait';
 import React,{useState,useRef,useEffect} from 'react';
-import {ArrowUpRight,ArrowRight,Download,Menu,X,Github,Linkedin,Mail,Code2,ChartNoAxesCombined,Layers,Cpu,GraduationCap,Building2,Target,Database,Braces} from 'lucide-react';
+import {ArrowUpRight,ArrowRight,Download,Menu,X,Github,Linkedin,Mail,Code2,ChartNoAxesCombined,Layers,GraduationCap,Building2,Target,Database,Braces} from 'lucide-react';
 import {profile,projects,asset} from './data';
 const wrap='mx-auto w-full max-w-6xl px-5 sm:px-8';
 const outline='inline-flex items-center justify-center gap-2 rounded border border-slate-500 px-4 py-2.5 text-sm transition hover:border-blue-400 hover:bg-blue-950';
 const primary='inline-flex items-center justify-center gap-2 rounded border border-blue-500/60 bg-executive px-5 py-2.5 text-sm transition hover:bg-blue-700';
 const panel='rounded-md border border-slate-600/70 bg-gradient-to-br from-graphite to-obsidian p-4 transition hover:border-blue-400/80';
-const links=[['Home','home'],['About','about'],['Projects','projects'],['Skills','skills'],['Education','education'],['Contact','contact']];
+const links=[['Home','home'],['About','about'],['Projects','projects'],['Skills','skills'],['Resume','resume'],['Contact','contact']];
 function Heading({label,children}){return <><div className="mb-2 flex items-center gap-3 text-xs tracking-widest text-blue-300">{label}<span className="h-px w-8 bg-blue-400"/></div><h2 className="mb-5 font-display text-2xl sm:text-3xl">{children}</h2></>}
 function Section({id,children}){return <section id={id} className={`${wrap} border-t border-slate-700/60 py-8 sm:py-10`}>{children}</section>}
 function Social(){return <div className="flex gap-2">{[[Github,'GitHub',profile.github],[Linkedin,'LinkedIn',profile.linkedin],[Mail,'Email',profile.email?`mailto:${profile.email}`:'']].filter(x=>x[2]).map(([Icon,label,url])=><a key={label} href={url} aria-label={label} className={outline} target={label==='Email'?undefined:'_blank'} rel="noreferrer"><Icon size={17}/></a>)}</div>}
@@ -54,7 +55,7 @@ function Hero({motion}){
   </section>
 }
 function About(){return <Section id="about"><div className="grid gap-7 md:grid-cols-2"><div><Heading label="ABOUT ME">Building Digital Solutions<br/>That Create Business Impact.</Heading><p className="leading-relaxed text-silver">I am a Computer Science graduate pursuing an MBA in Data Science & Artificial Intelligence, with interests in software development, data analytics and financial research.</p></div><div className="grid content-center gap-4 md:border-l md:border-slate-600 md:pl-10">{[[GraduationCap,'B.Tech — Computer Science'],[Layers,'MBA — Data Science & Artificial Intelligence'],[Building2,'Lovely Professional University'],[Target,'Development, Analytics & Finance']].map(([Icon,t])=><div key={t} className="flex items-center gap-4 text-sm"><Icon className="shrink-0 text-blue-300" size={22}/>{t}</div>)}</div></div></Section>}
-function Expertise(){return <Section><Heading label="WHAT I DO">My Areas of Expertise</Heading><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[[Code2,'Web Development','Building modern digital applications.'],[ChartNoAxesCombined,'Data Analytics','Exploring data and communicating insights.'],[Layers,'Financial Analysis','Researching markets and business trends.'],[Cpu,'AI & ML','Exploring predictive models and intelligent tools.']].map(([Icon,t,d])=><article key={t} className={panel}><Icon size={30} className="mb-3 text-blue-400"/><h3 className="font-display text-lg">{t}</h3><p className="mt-1 text-sm leading-relaxed text-silver">{d}</p></article>)}</div></Section>}
+
 const skillGroups = [
   [Braces, 'Programming', 'Python, SQL, C++, JavaScript, Shell'],
   [Code2, 'Web development', 'HTML, CSS, React, Tailwind CSS, Node.js, Express'],
@@ -78,9 +79,77 @@ function Skills(){
     </div>
   </Section>
 }
-function Projects(){const [selected,setSelected]=useState(null);const dialog=useRef(null);useEffect(()=>{if(selected&&!dialog.current.open)dialog.current.showModal();},[selected]);return <Section id="projects"><Heading label="FEATURED PROJECTS">Selected Case Studies</Heading><div className="grid gap-5 md:grid-cols-2">{projects.map(p=><article key={p.id} className="overflow-hidden rounded-md border border-slate-600 bg-graphite transition hover:border-blue-400"><button className="block w-full" onClick={()=>setSelected(p)} aria-label={`Open ${p.title} case study`}><img src={asset(p.image)} alt={p.alt} className="aspect-[16/9] w-full bg-navy object-cover object-top" loading="lazy"/></button><div className="p-5"><p className="text-xs uppercase tracking-wider text-blue-300">{p.category}</p><h3 className="mt-2 font-display text-xl">{p.title}</h3><p className="my-3 text-sm leading-relaxed text-silver">{p.description}</p><div className="flex flex-wrap gap-2">{p.tags.map(t=><span key={t} className="rounded bg-slate-800 px-2 py-1 text-xs">{t}</span>)}</div><button className="mt-4 flex items-center gap-2 text-sm text-blue-300 hover:text-white" onClick={()=>setSelected(p)}>View case study <ArrowUpRight size={15}/></button></div></article>)}</div><dialog ref={dialog} onClose={()=>setSelected(null)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} className="fixed inset-0 m-auto max-h-[90vh] w-[92%] max-w-2xl overflow-auto rounded-xl border border-slate-600 bg-graphite p-6 text-platinum">{selected&&<><button autoFocus aria-label="Close case study" className="float-right" onClick={()=>dialog.current.close()}><X/></button><h2 className="mb-4 font-display text-2xl">{selected.title}</h2><img className="w-full rounded" src={asset(selected.image)} alt={selected.alt}/><p className="my-4 text-silver">{selected.description}</p><ul className="list-disc space-y-2 pl-5">{selected.features.map(f=><li key={f}>{f}</li>)}</ul><p className="my-4 text-sm text-silver">{selected.note}</p><div className="flex gap-3">{[['Source code',selected.repo],['Live demo',selected.demo]].filter(x=>x[1]).map(([t,u])=><a key={t} className={outline} href={u} target="_blank" rel="noreferrer">{t}<ArrowUpRight size={14}/></a>)}</div></>}</dialog></Section>}
-function Education(){return <Section id="education"><Heading label="MY JOURNEY">Education & Achievements</Heading><div className="grid gap-4 md:grid-cols-2"><div className="grid gap-3">{[['B.Tech — Computer Science','Foundation in software development and problem-solving.'],['MBA — Data Science & AI','Connecting technology, analytics and business strategy.']].map(([t,d])=><article key={t} className={`${panel} flex gap-4`}><GraduationCap className="shrink-0 text-blue-300"/><div><h3 className="font-display text-lg">{t}</h3><p className="text-sm text-silver">{d}</p></div></article>)}</div><article className={panel}><h3 className="font-display text-lg">Professional Development</h3><p className="mt-2 text-sm leading-relaxed text-silver">Hands-on learning in software development, financial analytics and machine learning.</p></article></div></Section>}
+function Projects(){const [selected,setSelected]=useState(null);const dialog=useRef(null);useEffect(()=>{if(selected&&!dialog.current.open)dialog.current.showModal();},[selected]);return <Section id="projects"><Heading label="FEATURED PROJECTS">Selected Projects</Heading><div className="grid gap-5 md:grid-cols-2">{projects.map(p=><article key={p.id} className="overflow-hidden rounded-md border border-slate-600 bg-graphite transition hover:border-blue-400"><button className="block w-full" onClick={()=>setSelected(p)} aria-label={`Open ${p.title} case study`}><img src={asset(p.image)} alt={p.alt} className="aspect-[16/9] w-full bg-navy object-cover object-top" loading="lazy"/></button><div className="p-5"><p className="text-xs uppercase tracking-wider text-blue-300">{p.category}</p><h3 className="mt-2 font-display text-xl">{p.title}</h3><p className="my-3 text-sm leading-relaxed text-silver">{p.description}</p><div className="flex flex-wrap gap-2">{p.tags.map(t=><span key={t} className="rounded bg-slate-800 px-2 py-1 text-xs">{t}</span>)}</div><button className="mt-4 flex items-center gap-2 text-sm text-blue-300 hover:text-white" onClick={()=>setSelected(p)}>View case study <ArrowUpRight size={15}/></button></div></article>)}</div>
+  <article className={panel+' mt-5'}>
+    <p className="text-xs uppercase tracking-wider text-blue-300">Data quality · Concept · Nov 2026</p>
+    <h3 className="my-2 font-display text-xl">DataClean AI</h3>
+    <p className="text-sm leading-relaxed text-silver">I designed a dashboard concept to compare data quality before and after cleaning. The proposed Python workflow uses Pandas, NumPy and Scikit-learn to flag missing values, duplicates, outliers and inconsistent formats.</p>
+  </article>
+  <dialog ref={dialog} onClose={()=>setSelected(null)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} className="fixed inset-0 m-auto max-h-[90vh] w-[92%] max-w-2xl overflow-auto rounded-xl border border-slate-600 bg-graphite p-6 text-platinum">{selected&&<><button autoFocus aria-label="Close case study" className="float-right" onClick={()=>dialog.current.close()}><X/></button><h2 className="mb-4 font-display text-2xl">{selected.title}</h2><img className="w-full rounded" src={asset(selected.image)} alt={selected.alt}/><p className="my-4 text-silver">{selected.description}</p><ul className="list-disc space-y-2 pl-5">{selected.features.map(f=><li key={f}>{f}</li>)}</ul><p className="my-4 text-sm text-silver">{selected.note}</p><div className="flex gap-3">{[['Source code',selected.repo],['Live demo',selected.demo]].filter(x=>x[1]).map(([t,u])=><a key={t} className={outline} href={u} target="_blank" rel="noreferrer">{t}<ArrowUpRight size={14}/></a>)}</div></>}</dialog></Section>}
+function Timeline({title, entries}) {
+  return <div>
+    <h3 className="mb-5 font-display text-2xl">{title}</h3>
+    <ol className="ml-1 border-l border-blue-400/40">
+      {entries.map(([date, role, organization, details]) =>
+        <li key={role} className="relative pl-5 pb-6">
+          <span className="absolute -left-1 top-1.5 size-2 rounded-full bg-blue-400"/>
+          <p className="text-xs tracking-wide text-blue-300">{date}</p>
+          <h4 className="my-1 font-display text-xl">{role}</h4>
+          <p className="text-sm text-blue-100">{organization}</p>
+          {details && <p className="mt-2 text-sm leading-relaxed text-silver">{details}</p>}
+        </li>
+      )}
+    </ol>
+  </div>
+}
+
+function Resume(){
+  return <Section id="resume">
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div><Heading label="RÉSUMÉ">Experience & Education</Heading></div>
+      <div className="flex flex-wrap gap-3">
+        <a className={outline} href={asset(profile.resume)} target="_blank" rel="noreferrer">View PDF <ArrowUpRight size={16}/></a>
+        <a className={primary} href={asset(profile.resume)} download>Download résumé <Download size={16}/></a>
+      </div>
+    </div>
+    <div className="grid gap-6 md:grid-cols-2">
+      <Timeline title="Internships" entries={experience}/>
+      <div id="education"><Timeline title="Education" entries={education}/></div>
+      {highlights.map(([title,items]) => <article key={title} className={panel}>
+        <h3 className="font-display text-xl">{title}</h3>
+        <ul className="mt-3 space-y-3 text-sm leading-relaxed text-silver">
+          {items.map(item => <li key={item}>{item}</li>)}
+        </ul>
+      </article>)}
+    </div>
+  </Section>
+}
+
+function Research(){
+  return <Section id="research">
+    <Heading label="RESEARCH & BUSINESS">Financial research and campus enterprise</Heading>
+    <div className="grid gap-5 md:grid-cols-2">
+      <article className={panel}>
+        <p className="text-xs text-blue-300">CO-AUTHOR · OCT 2026</p>
+        <h3 className="my-3 font-display text-xl">How Eternal Limited financed its growth</h3>
+        <p className="leading-relaxed text-silver">I examined Eternal’s financial statements from FY2021 to FY2026 to understand how equity and working capital supported expansion without bank borrowing. I compared its financing choices with Swiggy and Zepto.</p>
+        <p className="mt-4 text-sm text-blue-200"><cite>Rethinking Management: New Paradigms and Strategic Directions</cite> · Iterative International Publishers</p>
+      </article>
+      <article className={panel}>
+        <p className="text-xs text-blue-300">BRANDSELL · AUG – OCT 2026</p>
+        <h3 className="my-3 font-display text-xl">Zavé, a student lifestyle brand</h3>
+        <p className="leading-relaxed text-silver">Our four-person team launched Zavé at Lovely Professional University. I helped shape the brand, set prices and sell through hostel visits, campus stalls and retail outlets.</p>
+        <dl className="mt-5 grid grid-cols-2 gap-3">
+          {['₹28,735','₹18,735'].map((amount,i)=><div key={amount}>
+            <dt className="text-sm text-silver">{i ? 'Team profit' : 'Team revenue'}</dt>
+            <dd className="font-display text-2xl text-blue-200">{amount}</dd>
+          </div>)}
+        </dl>
+      </article>
+    </div>
+  </Section>
+}
 function Contact(){return <section id="contact" className={`${wrap} py-6`}><div className="grid items-center gap-5 border border-slate-700 bg-gradient-to-r from-navy to-graphite p-6 md:grid-cols-[1fr_1fr_auto]"><h2 className="font-display text-2xl">Let's Build Something<br/>Meaningful Together.</h2><p className="text-sm text-silver">Open to internships, professional opportunities and collaborative projects.</p>{profile.email||profile.linkedin?<a className={primary} href={profile.email?`mailto:${profile.email}`:profile.linkedin}>Get in Touch <ArrowRight size={15}/></a>:<span className="text-xs text-silver">Contact links coming soon.</span>}</div></section>}
 export default function App(){
   const [motion,setMotion]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-  return <div data-motion={motion}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Nav motion={motion} toggle={()=>setMotion(value=>!value)}/><main id="main"><Hero motion={motion}/><About/><Projects/><Expertise/><Skills/><Education/><Contact/></main><footer className={`${wrap} flex flex-wrap items-center justify-between gap-4 border-t border-slate-700 py-6 text-xs text-silver`}><a href="#home" className="font-display text-2xl text-platinum">PSR<span className="text-blue-400">.</span></a><span>Technology · Data · Business</span><Social/><span>© {new Date().getFullYear()} Prashant Singh Rana</span></footer></div>}
+  return <div data-motion={motion}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Nav motion={motion} toggle={()=>setMotion(value=>!value)}/><main id="main"><Hero motion={motion}/><About/><Projects/><Research/><Skills/><Resume/><Contact/></main><footer className={`${wrap} flex flex-wrap items-center justify-between gap-4 border-t border-slate-700 py-6 text-xs text-silver`}><a href="#home" className="font-display text-2xl text-platinum">PSR<span className="text-blue-400">.</span></a><span>Technology · Data · Business</span><Social/><span>© {new Date().getFullYear()} Prashant Singh Rana</span></footer></div>}
