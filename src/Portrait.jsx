@@ -1,4 +1,4 @@
-﻿import { Code2, ChartNoAxesCombined, Cpu } from 'lucide-react'
+﻿import { Database, ChartNoAxesCombined, Landmark } from 'lucide-react'
 import { asset } from './data'
 
 export default function Portrait() {
@@ -23,7 +23,7 @@ export default function Portrait() {
         <div className="orbit secondary" aria-hidden="true"/>
         <img src={asset('assets/a_crisp_high_resolution_studio_style_head_and_sh.png')}
           alt="Prashant Singh Rana" draggable={false} fetchPriority="high"/>
-        {[Code2, ChartNoAxesCombined, Cpu].map((Icon, i) => (
+        {[Database, ChartNoAxesCombined, Landmark].map((Icon, i) => (
           <span key={i} className="satellite" aria-hidden="true"><Icon/></span>
         ))}
       </div>
