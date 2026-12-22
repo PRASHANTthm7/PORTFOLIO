@@ -6,6 +6,23 @@ export const profile = {
 };
 export const projects = [
   {
+    id: 'market-lens',
+    title: 'Market Lens',
+    category: 'Equity research · Financial analytics',
+    image: 'assets/market-lens.svg',
+    alt: 'Market Lens illustration showing a sample price chart and NSE, BSE and global market choices',
+    summary: 'Explore Indian and global stocks, compare price forecasts and estimate investment returns.',
+    description: 'I built Market Lens to bring price history, company news and investment scenarios into one stock research dashboard.',
+    tags: ['Python', 'FastAPI', 'React', 'Docker'],
+    features: [
+      'Search by company or ticker across NSE, BSE and international listings.',
+      'Compare daily Indian share prices across providers and flag conflicting or stale data before forecasting.',
+      'Choose an investment amount and time horizon to estimate returns in the stock’s quote currency.',
+      'Review company headlines and upcoming events even when a forecast is unavailable.'
+    ],
+    note: 'The preview is illustrative. Forecasts are estimates, and market quotes may be delayed.'
+  },
+  {
     "id": "dlite",
     "summary": "Real-time chat with group conversations, video calls and an AI assistant.",
     "title": "D-Lite",

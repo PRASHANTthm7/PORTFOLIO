@@ -138,10 +138,10 @@ const skillGroups = [
 ]
 
 const coverage = [
-  [Braces, 'Python', '#2465b2', ['dlite','sales','stock','clean']],
-  [ChartNoAxesCombined, 'Data visualization', '#8042ce', ['stock','clean','portfolio']],
+  [Braces, 'Python', '#2465b2', ['market-lens','dlite','sales','stock','clean']],
+  [ChartNoAxesCombined, 'Data visualization', '#8042ce', ['market-lens','stock','clean','portfolio']],
   [Database, 'Databases', '#007e89', ['dlite','sales','blog']],
-  [FileSpreadsheet, 'Financial analysis', '#ae4c14', ['stock','portfolio']]
+  [FileSpreadsheet, 'Financial analysis', '#ae4c14', ['market-lens','stock','portfolio']]
 ]
 
 function SkillMeters(){
@@ -208,7 +208,7 @@ function ProjectPreview({project}) {
   </div>
 }
 
-const featuredIds = ['stock','clean','dlite','portfolio']
+const featuredIds = ['market-lens','stock','clean','dlite']
 const featured = featuredIds.map(id => projects.find(project => project.id === id))
 const otherProjects = projects.filter(project => !featuredIds.includes(project.id))
 

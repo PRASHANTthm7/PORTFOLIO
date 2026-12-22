@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#35dfbe" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#35dfbe" stop-opacity="0"/>
+    </linearGradient>
+    <path id="price" d="M38 250 66 224 83 231 105 197 126 208 151 170 170 201 188 189 213 234 237 225 263 245 293 200 316 206 344 164 365 178 388 139 408 151 429 142 455 188 480 173 504 183 537 133 556 152 582 116 602 129"/>
+  </defs>
+  <rect width="640" height="360" fill="#081e2a"/>
+  <g font-family="Arial,sans-serif" fill="#eefaff">
+    <circle cx="48" cy="49" r="15" fill="none" stroke="#45e6c6" stroke-width="5"/>
+    <path d="M59 60l13 13" stroke="#45e6c6" stroke-width="6"/>
+    <text x="86" y="60" font-size="32" font-weight="bold">Market Lens</text>
+    <text x="390" y="56" font-size="19" fill="#88e6d6">NSE　 BSE　 GLOBAL</text>
+    <path d="M38 98H602M38 143H602M38 188H602M38 233H602M38 278H602" stroke="#264354"/>
+    <path d="M38 250 66 224 83 231 105 197 126 208 151 170 170 201 188 189 213 234 237 225 263 245 293 200 316 206 344 164 365 178 388 139 408 151 429 142 455 188 480 173 504 183 537 133 556 152 582 116 602 129 V278 H38Z" fill="url(#fill)"/>
+    <use href="#price" fill="none" stroke="#45e6c6" stroke-width="5" stroke-linejoin="round"/>
+    <text x="38" y="326" font-size="18" letter-spacing="2" fill="#a6c4ce">ILLUSTRATIVE PRICE HISTORY</text>
+  </g>
+</svg>
