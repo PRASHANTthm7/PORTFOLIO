@@ -1,5 +1,5 @@
 import {experience, education, highlights} from './resume';
-import {Box} from 'lucide-react';
+import {Box,FileSpreadsheet} from 'lucide-react';
 import Portrait from './Portrait';
 import React,{useState,useRef,useEffect} from 'react';
 import {ArrowUpRight,ArrowRight,Download,Menu,X,Github,Linkedin,Mail,Code2,ChartNoAxesCombined,Layers,GraduationCap,Building2,Target,Database,Braces} from 'lucide-react';
@@ -79,13 +79,64 @@ function Skills(){
     </div>
   </Section>
 }
-function Projects(){const [selected,setSelected]=useState(null);const dialog=useRef(null);useEffect(()=>{if(selected&&!dialog.current.open)dialog.current.showModal();},[selected]);return <Section id="projects"><Heading label="FEATURED PROJECTS">Selected Projects</Heading><div className="grid gap-5 md:grid-cols-2">{projects.map(p=><article key={p.id} className="overflow-hidden rounded-md border border-slate-600 bg-graphite transition hover:border-blue-400"><button className="block w-full" onClick={()=>setSelected(p)} aria-label={`Open ${p.title} case study`}><img src={asset(p.image)} alt={p.alt} className="aspect-[16/9] w-full bg-navy object-cover object-top" loading="lazy"/></button><div className="p-5"><p className="text-xs uppercase tracking-wider text-blue-300">{p.category}</p><h3 className="mt-2 font-display text-xl">{p.title}</h3><p className="my-3 text-sm leading-relaxed text-silver">{p.description}</p><div className="flex flex-wrap gap-2">{p.tags.map(t=><span key={t} className="rounded bg-slate-800 px-2 py-1 text-xs">{t}</span>)}</div><button className="mt-4 flex items-center gap-2 text-sm text-blue-300 hover:text-white" onClick={()=>setSelected(p)}>View case study <ArrowUpRight size={15}/></button></div></article>)}</div>
-  <article className={panel+' mt-5'}>
-    <p className="text-xs uppercase tracking-wider text-blue-300">Data quality · Concept · Nov 2026</p>
-    <h3 className="my-2 font-display text-xl">DataClean AI</h3>
-    <p className="text-sm leading-relaxed text-silver">I designed a dashboard concept to compare data quality before and after cleaning. The proposed Python workflow uses Pandas, NumPy and Scikit-learn to flag missing values, duplicates, outliers and inconsistent formats.</p>
-  </article>
-  <dialog ref={dialog} onClose={()=>setSelected(null)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} className="fixed inset-0 m-auto max-h-[90vh] w-[92%] max-w-2xl overflow-auto rounded-xl border border-slate-600 bg-graphite p-6 text-platinum">{selected&&<><button autoFocus aria-label="Close case study" className="float-right" onClick={()=>dialog.current.close()}><X/></button><h2 className="mb-4 font-display text-2xl">{selected.title}</h2><img className="w-full rounded" src={asset(selected.image)} alt={selected.alt}/><p className="my-4 text-silver">{selected.description}</p><ul className="list-disc space-y-2 pl-5">{selected.features.map(f=><li key={f}>{f}</li>)}</ul><p className="my-4 text-sm text-silver">{selected.note}</p><div className="flex gap-3">{[['Source code',selected.repo],['Live demo',selected.demo]].filter(x=>x[1]).map(([t,u])=><a key={t} className={outline} href={u} target="_blank" rel="noreferrer">{t}<ArrowUpRight size={14}/></a>)}</div></>}</dialog></Section>}
+
+const projectIcons = { sales: Mail, blog: Database, clean: FileSpreadsheet, portfolio: Layers }
+
+function ProjectPreview({project}) {
+  if (project.image) return <img src={asset(project.image)} alt={project.alt}
+    className="aspect-video w-full bg-navy object-cover object-top" loading="lazy"/>
+  const Icon = projectIcons[project.id]
+  return <div aria-hidden="true" className={'project-art art-' + project.id}>
+    <Icon size={52} strokeWidth={1.4}/>
+  </div>
+}
+
+function Projects(){
+  const [selected,setSelected] = useState(null)
+  const dialog = useRef(null)
+  useEffect(() => {
+    if (selected && !dialog.current.open) dialog.current.showModal()
+  }, [selected])
+
+  return <Section id="projects">
+    <Heading label="PORTFOLIO">Selected Projects</Heading>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map(p => <article key={p.id} className="flex flex-col overflow-hidden rounded-xl border border-slate-700 bg-graphite transition hover:border-blue-400">
+        <button onClick={()=>setSelected(p)} aria-label={'Open ' + p.title}>
+          <ProjectPreview project={p}/>
+        </button>
+        <div className="flex flex-1 flex-col p-5">
+          <p className="text-xs uppercase tracking-wider text-blue-300">{p.category}</p>
+          <h3 className="mt-2 font-display text-2xl">{p.title}</h3>
+          <p className="my-3 text-sm leading-relaxed text-silver">{p.description}</p>
+          <div className="mb-5 flex flex-wrap gap-2">
+            {p.tags.map(tag=><span key={tag} className="rounded bg-slate-800 px-2 py-1 text-xs">{tag}</span>)}
+          </div>
+          <div className="mt-auto flex items-center justify-between border-t border-slate-700 pt-3 text-sm text-blue-200">
+            <button className="flex items-center gap-1 hover:text-white" onClick={()=>setSelected(p)}>
+              View details <ArrowUpRight size={15}/>
+            </button>
+            {p.repo && <a className="flex items-center gap-2 hover:text-white" href={p.repo}
+              aria-label={p.title+' on GitHub'} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>}
+          </div>
+        </div>
+      </article>)}
+    </div>
+    <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>setSelected(null)}
+      onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
+      className="fixed inset-0 m-auto max-h-[90vh] w-[92%] max-w-xl overflow-auto rounded-xl border border-slate-600 bg-graphite p-6 text-platinum">
+      {selected && <>
+        <button autoFocus aria-label="Close project" className="float-right" onClick={()=>dialog.current.close()}><X/></button>
+        <h2 id="project-title" className="mb-4 font-display text-2xl">{selected.title}</h2>
+        {selected.image && <ProjectPreview project={selected}/>}
+        <p className="my-4 text-silver">{selected.description}</p>
+        <ul className="list-disc space-y-2 pl-5">{selected.features.map(f=><li key={f}>{f}</li>)}</ul>
+        {selected.note && <p className="mt-4 text-sm text-silver">{selected.note}</p>}
+        {selected.repo && <div className="mt-5"><a className={outline} href={selected.repo} target="_blank" rel="noreferrer"><Github size={16}/>View source</a></div>}
+      </>}
+    </dialog>
+  </Section>
+}
 function Timeline({title, entries}) {
   return <div>
     <h3 className="mb-5 font-display text-2xl">{title}</h3>
