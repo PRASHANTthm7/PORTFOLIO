@@ -137,10 +137,48 @@ const skillGroups = [
   [Code2, 'Application development', 'React, JavaScript, Node.js and Express']
 ]
 
+const coverage = [
+  [Braces, 'Python', '#2465b2', ['dlite','sales','stock','clean']],
+  [ChartNoAxesCombined, 'Data visualization', '#8042ce', ['stock','clean','portfolio']],
+  [Database, 'Databases', '#007e89', ['dlite','sales','blog']],
+  [FileSpreadsheet, 'Financial analysis', '#ae4c14', ['stock','portfolio']]
+]
+
+function SkillMeters(){
+  return <div className="skill-meters">
+    {coverage.map(([Icon, name, color, ids]) => {
+      const examples = projects.filter(p => ids.includes(p.id))
+      const percent = Math.round(examples.length / projects.length * 100)
+      return <details key={name}>
+        <summary className="skill-meter cursor-pointer">
+          <Icon size={44} style={{'--tile':color}} aria-hidden="true"/>
+          <span>
+            <strong>{name}</strong>
+            <span className="skill-track" aria-hidden="true">
+              <span style={{width:percent+'%'}}/>
+            </span>
+          </span>
+          <b>{percent}%</b>
+        </summary>
+        <p className="px-3 py-3 text-sm leading-relaxed text-silver">
+          {examples.length} of {projects.length} projects &mdash; {examples.map(p=>p.title).join(', ')}.
+          {ids.includes('clean') && ' DataClean AI is a proposed workflow.'}
+          {ids.includes('portfolio') && ' The portfolio includes the interactive profit margin chart for Zav?.'}
+        </p>
+      </details>
+    })}
+  </div>
+}
+
 function Skills(){
   return <Section id="skills">
-    <h2><em>Skills</em> &amp; Experience</h2>
-    <p className="subtitle">My technical toolkit and professional background</p>
+    <p className="skill-kicker">MY SKILLS</p>
+    <h2 className="skill-title">Technical Skills &amp; <span>Expertise</span></h2>
+    <p className="max-w-2xl leading-relaxed text-silver">
+      Each bar shows the share of my {projects.length} projects and concepts that feature the skill.
+      Select a skill to see the projects.
+    </p>
+    <SkillMeters/>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {skillGroups.map(([Icon, title, skills]) =>
         <article key={title} className={panel}>
