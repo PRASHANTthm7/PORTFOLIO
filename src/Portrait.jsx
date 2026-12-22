@@ -7,11 +7,15 @@ export default function Portrait() {
     const bounds = scene.getBoundingClientRect()
     const x = (event.clientX - bounds.left) / bounds.width - .5
     const y = (event.clientY - bounds.top) / bounds.height - .5
+    scene.style.setProperty('--offset-x', x * 4 + '%')
+    scene.style.setProperty('--offset-y', y * 3 + '%')
     scene.style.setProperty('--yaw', x * 28 + 'deg')
     scene.style.setProperty('--pitch', -y * 24 + 'deg')
   }
 
   function reset(event) {
+    event.currentTarget.style.removeProperty('--offset-x')
+    event.currentTarget.style.removeProperty('--offset-y')
     event.currentTarget.style.removeProperty('--yaw')
     event.currentTarget.style.removeProperty('--pitch')
   }
@@ -25,7 +29,7 @@ export default function Portrait() {
           </clipPath>
         </svg>
         <img src={asset('assets/a_crisp_high_resolution_studio_style_head_and_sh.png')}
-          alt="Prashant Singh Rana" draggable={false} fetchPriority="high"/>
+          width="1086" height="1448" alt="Prashant Singh Rana" draggable={false} fetchPriority="high"/>
 
       </div>
     </div>
