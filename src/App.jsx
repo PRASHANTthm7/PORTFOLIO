@@ -95,7 +95,7 @@ function Hero({motion}){
     <div className="intro">
       <div className="role"><i/><TypedRole motion={motion}/></div>
       <h1>I turn data into<br/><em>financial</em><br/>insights.</h1>
-      <p>I’m Prashant Singh Rana. I use Python, SQL and financial statements to study market trends and how companies fund growth.</p>
+      <p>I’m Prashant Singh Rana. I built Market Lens to compare stock prices across sources, and I co-authored a study of how Eternal grew without bank borrowing.</p>
       <div className="actions"><a className={primary} href="#projects">View My Work <ArrowRight size={18}/></a>
         <a className={outline} href="#contact">Let’s Talk <MessageCircle size={17}/></a></div>
       <Social/>
@@ -120,10 +120,10 @@ const services = [
 function About(){
   return <Section id="about">
     <h2><User/>About Me</h2>
-    <p>I’m a computer science graduate pursuing an MBA in Data Science and Artificial Intelligence at Lovely Professional University. My work spans equity research, forecasting and data visualization.</p>
+    <p>I earned a B.Tech (Hons.) in Computer Science and Engineering in July 2026. I’m now pursuing an MBA in Data Science and Artificial Intelligence at Lovely Professional University. I’m looking for analyst roles in equity research and business intelligence.</p>
     <dl>{[[User,'Name','Prashant Singh Rana'],[Building2,'University','LPU, Phagwara'],[Mail,'Email',profile.email],[Target,'Availability','Open to work']].map(([Icon,label,value])=>
       <div key={label}><Icon size={16}/><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    <a className="btn" href="#resume">More About Me <ArrowRight size={15}/></a>
+    <a className="btn" href="#resume">Education & internships <ArrowRight size={15}/></a>
   </Section>
 }
 const coverage = [
@@ -154,7 +154,7 @@ function SkillMeters(){
         <p className="px-3 py-3 text-sm leading-relaxed text-silver">
           {examples.length} of {projects.length} projects &mdash; {examples.map(p=>p.title).join(', ')}.
           {ids.includes('clean') && ' DataClean AI is a proposed workflow.'}
-          {ids.includes('portfolio') && ' The portfolio includes the interactive profit margin chart for Zav?.'}
+          {ids.includes('portfolio') && ' The portfolio includes the interactive profit margin chart for Zavé.'}
         </p>
       </details>
     })}
@@ -215,6 +215,25 @@ function Milestones(){
   </div>
 }
 
+function MarketExample(){
+  const [split,setSplit]=useState(false)
+  const prices=split ? [100,104,110] : [100,100.5,110]
+  return <details className="market-example">
+    <summary>Inside Market Lens · What happens when price feeds disagree?</summary>
+    <p>For Indian daily prices, I compare available quotes before forecasting. If all three agree within 1%, the dashboard uses their median. Otherwise, it looks for a single matching pair.</p>
+    <div className="flex flex-wrap gap-2 my-3">
+      {['Matching pair','No agreement'].map((label,i)=>
+        <button key={label} className="btn" aria-pressed={split===Boolean(i)}
+          onClick={()=>setSplit(Boolean(i))}>{label}</button>)}
+    </div>
+    <div aria-live="polite">
+      <dl>{prices.map((price,i)=><div key={i}><dt>Feed {i+1}</dt><dd>₹{price.toFixed(2)}</dd></div>)}</dl>
+      <p>{split ? 'No two prices agree within 1%. If this is the latest day, Market Lens pauses the forecast.' : 'The first two prices agree within 1%. Market Lens uses their midpoint of ₹100.25 and excludes ₹110.'}</p>
+    </div>
+    <small>Illustrative prices for one trading day. These are sample inputs, not live quotes.</small>
+  </details>
+}
+
 function Projects(){
   const [selected,setSelected] = useState(null)
   const dialog = useRef(null)
@@ -233,10 +252,12 @@ function Projects(){
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3>{p.title}</h3>
           </div>
+          <p className="project-type">{p.category}</p>
           <p>{p.summary}</p>
+          <div className="tools">{p.tags.slice(0,3).map(tag=><small key={tag}>{tag}</small>)}</div>
           <div className="mt-auto flex items-center justify-between">
             <button className="flex items-center gap-2 text-blue-300" onClick={()=>setSelected(p)}
-              aria-label={'View details for '+p.title}>{p.tags.slice(0,3).map(tag=><small key={tag}>{tag}</small>)}<ArrowUpRight size={17}/></button>
+              aria-label={'View details for '+p.title}>Explore project <ArrowUpRight size={17}/></button>
             {p.repo && <a className="p-2 hover:text-blue-300" href={p.repo}
               aria-label={p.title+' on GitHub'} target="_blank" rel="noreferrer"><Github size={19}/></a>}
           </div>
@@ -255,6 +276,7 @@ function Projects(){
           {expanded ? 'Show Featured Only' : 'View All Projects'} <ArrowRight size={18}/>
         </button>
       </div>
+      <MarketExample/>
       {cards(expanded ? [...featured,...otherProjects] : featured)}
 
     </div>
@@ -269,6 +291,7 @@ function Projects(){
         <p className="mt-4 text-sm text-blue-300">{selected.category}</p>
         <p className="my-4 text-silver">{selected.description}</p>
         <p className="mb-4 text-sm">{selected.tags.join(' · ')}</p>
+        <h3 className="mb-2">How it works</h3>
         <ul className="list-disc space-y-2 pl-5">{selected.features.map(f=><li key={f}>{f}</li>)}</ul>
         {selected.note && <p className="mt-4 text-sm text-silver">{selected.note}</p>}
         {selected.repo && <div className="mt-5"><a className={outline} href={selected.repo} target="_blank" rel="noreferrer"><Github size={16}/>View source</a></div>}
@@ -336,7 +359,7 @@ function SalesBreakdown(){
       {[[format(revenue),'Revenue'],[format(profit),'Profit'],[format(revenue-profit),'Costs'],[margin.toFixed(1)+'%','Margin']].map(([value,label]) =>
         <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
-    <p className="text-xs text-silver">Team results. Costs are calculated as revenue minus reported profit.</p>
+    <p className="text-xs text-silver">For every ₹100 in sales, our team earned about ₹65 in profit. Costs equal revenue minus reported profit.</p>
   </figure>
 }
 
@@ -345,7 +368,8 @@ function Research(){
       <article className={panel}>
         <p className="text-xs text-blue-300">CO-AUTHOR · OCT 2026</p>
         <h3 className="my-3 font-display text-xl">How Eternal Limited financed its growth</h3>
-        <p className="leading-relaxed text-silver">I examined Eternal’s financial statements from FY2021 to FY2026 to understand how equity and working capital supported expansion without bank borrowing. I compared liquidity and capital allocation with Swiggy and Zepto and evaluated the financing choices against pecking order theory.</p>
+        <p className="leading-relaxed text-silver">How did Eternal expand without bank borrowing? I reviewed six years of financial statements (FY2021–FY2026) and compared its liquidity and capital allocation with Swiggy and Zepto.</p>
+        <p><strong>What we found</strong> · Equity was the main source of capital. Working capital also helped fund expansion. We examined how that mix compared with the usual preference for internal funds, then debt, then equity.</p>
         <p className="mt-4 text-sm text-blue-200"><cite>Rethinking Management: New Paradigms and Strategic Directions</cite> · Iterative International Publishers</p>
       </article>
       <article className={panel}>
@@ -402,7 +426,7 @@ export default function App(){
     <main id="main">
       <Hero motion={motion}/>
       <div className="overview"><About/><Skills/></div>
-      <Projects/><Process/><Research/>
+      <Projects/><Research/><Process/>
       <details className="resume-wrap">
         <summary id="resume"><GraduationCap/>Experience, Education &amp; Milestones</summary><Resume/>
       </details>

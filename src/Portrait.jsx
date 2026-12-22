@@ -28,8 +28,10 @@ export default function Portrait() {
             <path transform="scale(.004166667 .003125)" d="M0 223 Q40 208 69 193 L82 175 L86 174 L86 159 Q80 150 78 138 Q74 140 72 131 L67 108 Q67 102 71 102 L64 76 Q61 49 85 36 L104 27 Q123 15 137 28 Q154 20 170 39 L175 56 Q185 68 180 79 L175 103 Q180 107 172 132 Q170 141 166 138 L159 160 L159 174 L164 177 L177 194 Q211 212 240 223 V320 H0Z"/>
           </clipPath>
         </svg>
-        <img src={asset('assets/a_crisp_high_resolution_studio_style_head_and_sh.png')}
-          width="1086" height="1448" alt="Prashant Singh Rana" draggable={false} fetchPriority="high"/>
+        <div className="portrait-frame">
+          <img src={asset('assets/a_crisp_high_resolution_studio_style_head_and_sh.png')}
+            width="1086" height="1448" alt="Prashant Singh Rana" draggable={false} fetchPriority="high"/>
+        </div>
 
       </div>
     </div>
