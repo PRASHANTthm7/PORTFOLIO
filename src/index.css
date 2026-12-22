@@ -1,41 +1,112 @@
 @import "tailwindcss";
 @theme { --color-obsidian:#080a0d; --color-graphite:#10151c; --color-navy:#0c1d33; --color-executive:#124da8; --color-silver:#a8afba; --color-platinum:#f1f3f5; --font-display:Georgia,'Times New Roman',serif; }
-html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:#080a0d;color:#f1f3f5;font-family:Arial,sans-serif} button,a{-webkit-tap-highlight-color:transparent} button{cursor:pointer} :focus-visible{outline:2px solid #80b5ff;outline-offset:4px} .hero-bg {
-  background:
-    radial-gradient(ellipse at 78% 46%, #5a4939 0%, transparent 52%),
-    linear-gradient(115deg, #080a0d 28%, #1b1918 100%);
-} dialog::backdrop{background:#000b;backdrop-filter:blur(5px)} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:#080a0d;color:#f1f3f5;font-family:Arial,sans-serif} button,a{-webkit-tap-highlight-color:transparent} button{cursor:pointer} :focus-visible{outline:2px solid #80b5ff;outline-offset:4px} dialog::backdrop{background:#000b;backdrop-filter:blur(5px)} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-.hero-portrait {
-  border-radius: 50%;
-  padding: 8px;
-  border: 1px solid #e1c6a080;
-  background: linear-gradient(145deg, #d9bd9455, #151313 60%, #bd986440);
-  box-shadow: 0 0 0 12px #e1c6a012, 0 24px 64px #0009;
+.hero-bg {
+  background: radial-gradient(ellipse at 76% 50%, #183d77, #0a1528 34%, transparent 66%);
 }
-
-.hero-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid #e3cba9;
-  border-radius: 0.25rem;
-  background: #e3cba9;
-  color: #1a1410;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: background-color 180ms ease;
+.mode {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  padding:12px 0;
 }
-
-.hero-action:hover {
-  background: #f4e3cb;
+.mode span {
+  width:30px;
+  padding:3px;
+  border-radius:20px;
+  background:#475569;
 }
+.mode span::before {
+  content:"";
+  display:block;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:white;
+}
+.mode[aria-pressed=true] span {background:#2563eb}
+.mode[aria-pressed=true] span::before {transform:translateX(13px)}
 
-@media (width < 48rem) {
-  .hero-bg {
-    background:
-      radial-gradient(ellipse at 50% 77%, #574635 0%, transparent 46%),
-      #080a0d;
+.scene {
+  width:96%;
+  max-width:460px;
+  aspect-ratio:1;
+  margin:3rem auto;
+  perspective:1000px;
+  user-select:none;
+}
+.assembly {
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform .35s ease-out;
+  position:relative;
+}
+.assembly img {
+  position:absolute;
+  inset:12%;
+  width:76%;
+  height:76%;
+  object-fit:cover;
+  object-position:center 32%;
+  border-radius:50%;
+  border:3px solid #a6cdff;
+  box-shadow:0 0 0 9px #70aaff1c,0 0 64px #267bff70,0 22px 38px #02061199;
+}
+.orbit {
+  position:absolute;
+  inset:2%;
+  border:1px solid #8ccaff70;
+  border-radius:50%;
+}
+.orbit::before {
+  content:"";
+  position:absolute;
+  top:calc(50% - 4px);
+  left:-4px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#ccfaff;
+  box-shadow:0 0 12px 3px #3baaff;
+}
+.secondary {inset:-3%;border-style:dashed;opacity:.55;rotate:135deg}
+.satellite {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  width:14%;
+  aspect-ratio:1;
+  border-radius:28%;
+  background:linear-gradient(140deg,#295590,#0a1c39 80%);
+  border:1px solid #90caff99;
+  color:#c2e4ff;
+  box-shadow:0 4px #081a39,0 12px 24px #02081999,inset 0 1px 3px #c9ebff45;
+  left:5%;
+  top:17%;
+  rotate:-12deg;
+}
+.satellite svg {width:50%;height:50%}
+.satellite:nth-of-type(2) {left:82%;top:29%;rotate:12deg;--depth:60px}
+.satellite:last-child {left:19%;top:78%;rotate:8deg;--depth:42px}
+@keyframes drift {
+  from {transform:translateZ(var(--depth,78px)) translateY(-5px)}
+  to {transform:translateZ(var(--depth,78px)) translateY(6px)}
+}
+@keyframes revolve {to {transform:translateZ(-32px) rotate(360deg)}}
+[data-motion=true] .assembly {transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+[data-motion=true] .satellite {animation:drift 3s ease-in-out infinite alternate}
+[data-motion=true] .satellite:nth-of-type(2) {animation-delay:-2s}
+[data-motion=true] .orbit {transform:translateZ(-32px);animation:revolve 26s linear infinite}
+[data-motion=true] .secondary {animation-direction:reverse;animation-duration:44s}
+@media (hover:hover) {
+  [data-motion=true] article:hover {
+    transform:perspective(950px) translateY(-5px) rotateX(3deg);
+    box-shadow:0 18px 36px #01061399;
   }
+}
+@media (width < 48rem) {
+  .hero-bg {background:radial-gradient(ellipse at 50% 76%,#183d77,transparent 50%)}
+  .scene {width:87%;margin:1rem auto 3rem}
 }
