@@ -1,18 +1,39 @@
 import {experience, education, highlights} from './resume';
-import {Box,FileSpreadsheet} from 'lucide-react';
+import {Sun,Moon,Box,FileSpreadsheet} from 'lucide-react';
 import Portrait from './Portrait';
 import React,{useState,useRef,useEffect} from 'react';
 import {ArrowUpRight,ArrowRight,Download,Menu,X,Github,Linkedin,Mail,Code2,ChartNoAxesCombined,Layers,GraduationCap,Building2,Target,Database,Braces} from 'lucide-react';
 import {profile,projects,asset} from './data';
 const wrap='mx-auto w-full max-w-6xl px-5 sm:px-8';
 const outline='inline-flex items-center justify-center gap-2 rounded border border-slate-500 px-4 py-2.5 text-sm transition hover:border-blue-400 hover:bg-blue-950';
-const primary='inline-flex items-center justify-center gap-2 rounded border border-blue-500/60 bg-executive px-5 py-2.5 text-sm transition hover:bg-blue-700';
+const primary='inline-flex items-center justify-center gap-2 rounded border border-blue-500/60 bg-executive text-white px-5 py-2.5 text-sm transition hover:bg-blue-700';
 const panel='rounded-md border border-slate-600/70 bg-gradient-to-br from-graphite to-obsidian p-4 transition hover:border-blue-400/80';
 const links=[['Home','home'],['About','about'],['Projects','projects'],['Skills','skills'],['Resume','resume'],['Contact','contact']];
 function Heading({label,children}){return <><div className="mb-2 flex items-center gap-3 text-xs tracking-widest text-blue-300">{label}<span className="h-px w-8 bg-blue-400"/></div><h2 className="mb-5 font-display text-2xl sm:text-3xl">{children}</h2></>}
 function Section({id,children}){return <section id={id} className={`${wrap} border-t border-slate-700/60 py-8 sm:py-10`}>{children}</section>}
 function Social(){return <div className="flex gap-2">{[[Github,'GitHub',profile.github],[Linkedin,'LinkedIn',profile.linkedin],[Mail,'Email',profile.email?`mailto:${profile.email}`:'']].filter(x=>x[2]).map(([Icon,label,url])=><a key={label} href={url} aria-label={label} className={outline} target={label==='Email'?undefined:'_blank'} rel="noreferrer"><Icon size={17}/></a>)}</div>}
-function Nav({motion,toggle}){const [open,setOpen]=useState(false);return <header className="sticky top-0 z-30 border-b border-slate-700/70 bg-obsidian/95 backdrop-blur"><nav className={`${wrap} relative flex min-h-16 items-center justify-between gap-4`}><a href="#home" className="font-display text-3xl">PSR<span className="text-blue-400">.</span></a><button className="md:hidden order-last" onClick={()=>setOpen(!open)} aria-expanded={open} aria-controls="nav-links" aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><div id="nav-links" className={`${open?'flex':'hidden'} absolute inset-x-0 top-full flex-col gap-5 border-b border-slate-700 bg-obsidian p-5 md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>{links.map(([name,id])=><a key={id} href={`#${id}`} onClick={()=>setOpen(false)} className="text-sm text-silver hover:text-blue-300">{name}</a>)}</div><button className="mode" aria-pressed={motion} onClick={toggle}><Box size={16}/>3D mode<span/></button><a href="#contact" className={`${outline} hidden sm:inline-flex`}>Let's Talk <ArrowUpRight size={14}/></a></nav></header>}
+function ThemeSwitch(){
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  useEffect(() => {
+    const theme = dark ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#080a0d' : '#ffffff'
+    try {
+      localStorage.setItem('portfolio-theme', theme)
+    } catch {
+      // The switch still works when storage is disabled.
+    }
+  }, [dark])
+
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+  return <button type="button" aria-label={label} title={label}
+    className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-600 hover:text-blue-300"
+    onClick={() => setDark(value => !value)}>
+    {dark ? <Sun size={19}/> : <Moon size={19}/>}
+  </button>
+}
+
+function Nav({motion,toggle}){const [open,setOpen]=useState(false);return <header className="sticky top-0 z-30 border-b border-slate-700/70 bg-obsidian/95 backdrop-blur"><nav className={`${wrap} relative flex min-h-16 items-center justify-between gap-2`}><a href="#home" className="font-display text-3xl">PSR<span className="text-blue-400">.</span></a><button className="md:hidden order-last" onClick={()=>setOpen(!open)} aria-expanded={open} aria-controls="nav-links" aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><div id="nav-links" className={`${open?'flex':'hidden'} absolute inset-x-0 top-full flex-col gap-5 border-b border-slate-700 bg-obsidian p-5 md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>{links.map(([name,id])=><a key={id} href={`#${id}`} onClick={()=>setOpen(false)} className="text-sm text-silver hover:text-blue-300">{name}</a>)}</div><ThemeSwitch/><button className="mode" aria-pressed={motion} onClick={toggle}><Box size={16}/>3D mode<span/></button><a href="#contact" className={`${outline} hidden lg:inline-flex`}>Let's Talk <ArrowUpRight size={14}/></a></nav></header>}
 const roles = ['Data Analyst', 'Financial Analyst']
 function TypedRole({motion}) {
   const [step, setStep] = useState({role:0, length:0})
@@ -116,10 +137,10 @@ function Projects(){
             {p.tags.map(tag=><span key={tag} className="rounded bg-slate-800 px-2 py-1 text-xs">{tag}</span>)}
           </div>
           <div className="mt-auto flex items-center justify-between border-t border-slate-700 pt-3 text-sm text-blue-200">
-            <button className="flex items-center gap-1 hover:text-white" onClick={()=>setSelected(p)}>
+            <button className="flex items-center gap-1 hover:text-platinum" onClick={()=>setSelected(p)}>
               View details <ArrowUpRight size={15}/>
             </button>
-            {p.repo && <a className="flex items-center gap-2 hover:text-white" href={p.repo}
+            {p.repo && <a className="flex items-center gap-2 hover:text-platinum" href={p.repo}
               aria-label={p.title+' on GitHub'} target="_blank" rel="noreferrer"><Github size={16}/> GitHub</a>}
           </div>
         </div>
@@ -199,7 +220,7 @@ function SalesBreakdown(){
     ? (value / revenue * 100).toFixed(1) + '%'
     : '₹' + value.toLocaleString('en-IN')
 
-  return <figure className="mt-5 rounded-lg bg-black/25 p-4">
+  return <figure className="mt-5 rounded-lg bg-navy p-4">
     <figcaption className="flex flex-wrap items-center justify-between gap-2">
       <span>Team revenue · ₹{revenue.toLocaleString('en-IN')}</span>
       <button className="rounded border border-slate-500 px-3 py-2 text-xs text-blue-200"

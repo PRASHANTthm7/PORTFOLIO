@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @theme { --color-obsidian:#080a0d; --color-graphite:#10151c; --color-navy:#0c1d33; --color-executive:#124da8; --color-silver:#a8afba; --color-platinum:#f1f3f5; --font-display:Georgia,'Times New Roman',serif; }
-html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:#080a0d;color:#f1f3f5;font-family:Arial,sans-serif} button,a{-webkit-tap-highlight-color:transparent} button{cursor:pointer} :focus-visible{outline:2px solid #80b5ff;outline-offset:4px} dialog::backdrop{background:#000b;backdrop-filter:blur(5px)} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:var(--color-obsidian);color:var(--color-platinum);font-family:Arial,sans-serif} button,a{-webkit-tap-highlight-color:transparent} button{cursor:pointer} :focus-visible{outline:2px solid #80b5ff;outline-offset:4px} dialog::backdrop{background:#000b;backdrop-filter:blur(5px)} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 .hero-bg {
   background: radial-gradient(ellipse at 76% 50%, #183d77, #0a1528 34%, transparent 66%);
@@ -103,7 +103,7 @@ html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:#0
 @media (hover:hover) {
   [data-motion=true] article:hover {
     transform:perspective(950px) translateY(-5px) rotateX(3deg);
-    box-shadow:0 18px 36px #01061399;
+    box-shadow:0 18px 36px var(--card-shadow,#01061399);
   }
 }
 @media (width < 48rem) {
@@ -133,4 +133,50 @@ html{scroll-behavior:smooth;scroll-padding-top:5rem} body{margin:0;background:#0
   border-radius:24px;
   box-shadow:0 8px 0 #0003,0 0 0 12px #ffffff07;
   background:#07112580;
+}
+
+:root[data-theme="dark"] {color-scheme:dark}
+:root:not([data-theme="dark"]) {
+  color-scheme:light;
+  --color-obsidian:#fff;
+  --color-graphite:#f8fafc;
+  --color-navy:#edf4ff;
+  --color-silver:#475569;
+  --color-platinum:#10223e;
+  --color-slate-800:#e5eefc;
+  --color-slate-700:#cbd8ea;
+  --color-slate-600:#bdcde3;
+  --color-slate-500:#92aaca;
+  --color-blue-950:#e7f0ff;
+  --color-blue-100:#23416c;
+  --color-blue-200:#194d9e;
+  --color-blue-300:#1554ad;
+  --color-blue-400:#2162c2;
+  --color-teal-300:#08786f;
+  --card-shadow:#12396418;
+
+  & :focus-visible {outline-color:#164fa6}
+  & .hero-bg {
+    background:radial-gradient(ellipse at 76% 50%,#caddff,#f1f6ff 34%,transparent 68%);
+  }
+  & .assembly img {
+    border-color:white;
+    box-shadow:0 0 0 9px #fff6,0 18px 52px #2356a535;
+  }
+  & .orbit {border-color:#5087db80}
+  & .orbit::before {background:#2461bf;box-shadow:0 0 10px #619cff}
+  & .satellite {
+    background:linear-gradient(145deg,#fff,#e4eeff);
+    color:#174c9a;
+    border-color:#fff;
+    box-shadow:0 4px #b9cef0,0 12px 24px #244f9429;
+  }
+  & .project-art {
+    color:#164a88;
+    background:radial-gradient(ellipse at center,var(--accent),#eef5ff 80%);
+  }
+  & .project-art svg {background:#ffffffeb;box-shadow:0 6px 0 #2a538722}
+  @media (width < 48rem) {
+    & .hero-bg {background:radial-gradient(ellipse at 50% 76%,#d4e6ff,transparent 50%)}
+  }
 }
