@@ -19,13 +19,14 @@ export default function Portrait() {
   return (
     <div className="scene" onPointerMove={tilt} onPointerLeave={reset} onPointerCancel={reset}>
       <div className="assembly">
-        <div className="orbit" aria-hidden="true"/>
-        <div className="orbit secondary" aria-hidden="true"/>
+        <svg width="0" height="0" aria-hidden="true">
+          <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
+            <path transform="scale(.004166667 .003125)" d="M0 223 Q40 208 69 193 L82 175 L86 174 L86 159 Q80 150 78 138 Q74 140 72 131 L67 108 Q67 102 71 102 L64 76 Q61 49 85 36 L104 27 Q123 15 137 28 Q154 20 170 39 L175 56 Q185 68 180 79 L175 103 Q180 107 172 132 Q170 141 166 138 L159 160 L159 174 L164 177 L177 194 Q211 212 240 223 V320 H0Z"/>
+          </clipPath>
+        </svg>
         <img src={asset('assets/a_crisp_high_resolution_studio_style_head_and_sh.png')}
           alt="Prashant Singh Rana" draggable={false} fetchPriority="high"/>
-        {[Database, ChartNoAxesCombined, Landmark].map((Icon, i) => (
-          <span key={i} className="satellite" aria-hidden="true"><Icon/></span>
-        ))}
+
       </div>
     </div>
   )

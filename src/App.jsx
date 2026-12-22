@@ -8,7 +8,7 @@ const wrap='mx-auto w-full max-w-6xl px-5 sm:px-8';
 const outline='inline-flex items-center justify-center gap-2 rounded border border-slate-500 px-4 py-2.5 text-sm transition hover:border-blue-400 hover:bg-blue-950';
 const primary='inline-flex items-center justify-center gap-2 rounded border border-blue-500/60 bg-executive text-white px-5 py-2.5 text-sm transition hover:bg-blue-700';
 const panel='rounded-md border border-slate-600/70 bg-gradient-to-br from-graphite to-obsidian p-4 transition hover:border-blue-400/80';
-const links=[['Home','home'],['About','about'],['Projects','projects'],['Skills','skills'],['Resume','resume'],['Contact','contact']];
+const links=[['Services','services'],['About','about'],['Skills','skills'],['Projects','projects'],['Resume','resume'],['Contact','contact']];
 function Heading({label,children}){return <><div className="mb-2 flex items-center gap-3 text-xs tracking-widest text-blue-300">{label}<span className="h-px w-8 bg-blue-400"/></div><h2 className="mb-5 font-display text-2xl sm:text-3xl">{children}</h2></>}
 function Section({id,children}){return <section id={id} className={`${wrap} border-t border-slate-700/60 py-8 sm:py-10`}>{children}</section>}
 function Social(){return <div className="flex gap-2">{[[Github,'GitHub',profile.github],[Linkedin,'LinkedIn',profile.linkedin],[Mail,'Email',profile.email?`mailto:${profile.email}`:'']].filter(x=>x[2]).map(([Icon,label,url])=><a key={label} href={url} aria-label={label} className={outline} target={label==='Email'?undefined:'_blank'} rel="noreferrer"><Icon size={17}/></a>)}</div>}
@@ -17,7 +17,7 @@ function ThemeSwitch(){
   useEffect(() => {
     const theme = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#080a0d' : '#ffffff'
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#171722' : '#ffffff'
     try {
       localStorage.setItem('portfolio-theme', theme)
     } catch {
@@ -33,7 +33,7 @@ function ThemeSwitch(){
   </button>
 }
 
-function Nav({motion,toggle}){const [open,setOpen]=useState(false);return <header className="sticky top-0 z-30 border-b border-slate-700/70 bg-obsidian/95 backdrop-blur"><nav className={`${wrap} relative flex min-h-16 items-center justify-between gap-2`}><a href="#home" className="font-display text-3xl">PSR<span className="text-blue-400">.</span></a><button className="md:hidden order-last" onClick={()=>setOpen(!open)} aria-expanded={open} aria-controls="nav-links" aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><div id="nav-links" className={`${open?'flex':'hidden'} absolute inset-x-0 top-full flex-col gap-5 border-b border-slate-700 bg-obsidian p-5 md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>{links.map(([name,id])=><a key={id} href={`#${id}`} onClick={()=>setOpen(false)} className="text-sm text-silver hover:text-blue-300">{name}</a>)}</div><ThemeSwitch/><button className="mode" aria-pressed={motion} onClick={toggle}><Box size={16}/>3D mode<span/></button><a href="#contact" className={`${outline} hidden lg:inline-flex`}>Let's Talk <ArrowUpRight size={14}/></a></nav></header>}
+function Nav({motion,toggle}){const [open,setOpen]=useState(false);return <header className="sticky top-0 z-30 border-b border-slate-700/70 bg-obsidian/95 backdrop-blur"><nav className={`${wrap} relative flex min-h-16 items-center justify-between gap-2`}><a href="#home" className="brand">PSR <span>Portfolio</span></a><button className="md:hidden order-last" onClick={()=>setOpen(!open)} aria-expanded={open} aria-controls="nav-links" aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><div id="nav-links" className={`${open?'flex':'hidden'} absolute inset-x-0 top-full flex-col gap-5 border-b border-slate-700 bg-obsidian p-5 md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>{links.map(([name,id])=><a key={id} href={`#${id}`} onClick={()=>setOpen(false)} className="text-sm text-silver hover:text-blue-300">{name}</a>)}</div><ThemeSwitch/><button className="mode" aria-label="3D mode" aria-pressed={motion} onClick={toggle}><Box size={16}/>3D<span/></button><a href="#contact" className={`${primary} hidden lg:inline-flex`}>Let's Talk <ArrowUpRight size={14}/></a></nav></header>}
 const roles = ['Data Analyst', 'Financial Analyst']
 function TypedRole({motion}) {
   const [step, setStep] = useState({role:0, length:0})
@@ -61,21 +61,72 @@ function Hero({motion}){
   return <section id="home" className="hero-bg overflow-hidden">
     <div className={wrap+' grid items-center gap-4 md:min-h-[38rem] md:grid-cols-[1.12fr_1fr]'}>
       <div className="pt-12 md:py-16">
-        <p className="mb-5 flex items-center gap-3 text-xs tracking-[.14em] text-blue-300"><span className="h-px w-9 bg-blue-400"/>DATA ANALYTICS &amp; FINANCIAL ANALYSIS</p>
-        <h1 className="font-display text-[clamp(3rem,7vw,5.7rem)] leading-[.98] tracking-tight">Prashant<br/>Singh Rana<span className="text-blue-400">.</span></h1>
+        <h1>Hi, I’m <em>Prashant</em> <span className="wave" aria-hidden="true">👋</span></h1>
         <TypedRole motion={motion}/>
         <p className="mt-3 max-w-md leading-relaxed text-silver">I use Python and financial statements to study stock price volatility, how companies fund growth, and what drives business performance.</p>
         <div className="my-6 flex flex-wrap gap-3">
-          <a className={primary} href="#projects">Explore case studies <ArrowUpRight size={16}/></a>
-          {profile.resume&&<a className={outline} href={asset(profile.resume)} download>Download Resume <Download size={15}/></a>}
+          <a className={primary} href="#contact">Contact Me <ArrowRight size={16}/></a>
+          {profile.resume&&<a className={outline} href={asset(profile.resume)} download><Download size={15}/> Download CV</a>}
         </div>
-        <Social/>
+        <dl className="stats">
+          {[[projects.length,'Projects'],[2,'Internships'],[1,'Publication']].map(([count,label]) =>
+            <div key={label}><dt>{label}</dt><dd>{count}</dd></div>)}
+        </dl>
       </div>
       <Portrait/>
     </div>
   </section>
 }
-function About(){return <Section id="about"><div className="grid gap-7 md:grid-cols-2"><div><Heading label="ABOUT ME">From computer science to finance</Heading><p className="leading-relaxed text-silver">I’m a computer science graduate pursuing an MBA in Data Science and Artificial Intelligence. My work ranges from cleaning financial time series to comparing how companies use equity and working capital.</p></div><div className="grid content-center gap-4 md:border-l md:border-slate-600 md:pl-10">{[[GraduationCap,'B.Tech — Computer Science'],[Layers,'MBA — Data Science & Artificial Intelligence'],[Building2,'Lovely Professional University'],[Target,'Financial analysis and data visualization']].map(([Icon,t])=><div key={t} className="flex items-center gap-4 text-sm"><Icon className="shrink-0 text-blue-300" size={22}/>{t}</div>)}</div></div></Section>}
+const services = [
+  [ChartNoAxesCombined, 'Financial Analysis', 'I compare financial statements to understand liquidity, working capital and how companies fund growth.'],
+  [Braces, 'Python Analytics', 'I use Pandas and NumPy to measure returns and historical volatility from market data.'],
+  [FileSpreadsheet, 'Dashboards & Reporting', 'I use Excel and Power BI to show how revenue, costs and profit relate to one another.'],
+  [Database, 'Data Preparation', 'I organize records with SQL and check for duplicates, missing values and inconsistent formats.'],
+  [Target, 'Market Research', 'I compare companies with their peers to understand differences in financing and strategy.'],
+  [Layers, 'Data Visualization', 'I create charts with Matplotlib and Seaborn to explain price movements and changes over time.']
+]
+
+function Actions(){
+  return <div className="flex flex-wrap gap-3">
+    <a className={primary} href="#projects">View All Projects <ArrowRight size={16}/></a>
+    <a className={outline} href="#contact">Get in Touch <Mail size={16}/></a>
+  </div>
+}
+
+function Services(){
+  return <Section id="services">
+    <h2>My <em>Services</em></h2>
+    <p className="subtitle">Data analytics and financial research for business decisions</p>
+    <div className="service-grid">
+      {services.map(([Icon,title,description]) => <article key={title}>
+        <Icon size={23}/><h3>{title}</h3><p>{description}</p>
+      </article>)}
+    </div>
+    <Actions/>
+  </Section>
+}
+
+function About(){
+  return <Section id="about">
+    <div className="mosaic">
+      <div><img alt="StockVision illustrative forecast" src={asset('assets/forecast.svg')}/><span>Markets</span></div>
+      <div className="margin-tile"><strong>65.2%</strong><span>Zavé margin</span></div>
+      <div><img alt="D-Lite project" src={asset('assets/d-lite.jpg')}/><span>Development</span></div>
+      <div className="data-tile"><Database size={56}/><span>Data</span></div>
+      <a href="#projects">{projects.length} Projects <ArrowUpRight size={17}/></a>
+    </div>
+    <div>
+      <h2>About <em>Me</em></h2>
+      <h3 className="my-4 text-blue-200">Prashant Singh Rana · Data & Finance</h3>
+      <p className="text-silver leading-relaxed">I’m a computer science graduate pursuing an MBA in Data Science and Artificial Intelligence at Lovely Professional University. I’ve studied how Eternal financed its growth and helped launch Zavé, a student lifestyle brand.</p>
+      <div className="my-7 grid grid-cols-2 gap-5">
+        {[[GraduationCap,'Education','B.Tech (Hons.), MBA in progress'],[Building2,'Finance','Liquidity, capital allocation'],[Braces,'Analytics','Python, Pandas, SQL'],[FileSpreadsheet,'Reporting','Power BI, Excel']].map(([Icon,title,detail]) =>
+          <div key={title}><h3 className="flex gap-2"><Icon size={19} className="text-blue-300"/>{title}</h3><p className="mt-2 text-sm text-silver">{detail}</p></div>)}
+      </div>
+      <Actions/>
+    </div>
+  </Section>
+}
 
 const skillGroups = [
   [ChartNoAxesCombined, 'Financial analysis', 'Financial statements, liquidity, working capital, capital allocation and peer comparisons'],
@@ -88,7 +139,8 @@ const skillGroups = [
 
 function Skills(){
   return <Section id="skills">
-    <Heading label="SKILLS">Analytical skills & tools</Heading>
+    <h2><em>Skills</em> &amp; Experience</h2>
+    <p className="subtitle">My technical toolkit and professional background</p>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {skillGroups.map(([Icon, title, skills]) =>
         <article key={title} className={panel}>
@@ -256,4 +308,4 @@ function Research(){
 function Contact(){return <section id="contact" className={`${wrap} py-6`}><div className="grid items-center gap-5 border border-slate-700 bg-gradient-to-r from-navy to-graphite p-6 md:grid-cols-[1fr_1fr_auto]"><h2 className="font-display text-2xl">Let’s talk analytics</h2><p className="text-sm text-silver">I’m looking for internships and analyst roles in data analytics, financial research and business intelligence.</p>{profile.email||profile.linkedin?<a className={primary} href={profile.email?`mailto:${profile.email}`:profile.linkedin}>Get in Touch <ArrowRight size={15}/></a>:<span className="text-xs text-silver">Contact links coming soon.</span>}</div></section>}
 export default function App(){
   const [motion,setMotion]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-  return <div data-motion={motion}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Nav motion={motion} toggle={()=>setMotion(value=>!value)}/><main id="main"><Hero motion={motion}/><About/><Projects/><Skills/><Resume/><Contact/></main><footer className={`${wrap} flex flex-wrap items-center justify-between gap-4 border-t border-slate-700 py-6 text-xs text-silver`}><a href="#home" className="font-display text-2xl text-platinum">PSR<span className="text-blue-400">.</span></a><span>Data Analytics · Financial Analysis</span><Social/><span>© {new Date().getFullYear()} Prashant Singh Rana</span></footer></div>}
+  return <div data-motion={motion}><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Nav motion={motion} toggle={()=>setMotion(value=>!value)}/><main id="main"><Hero motion={motion}/><Services/><About/><Skills/><Projects/><Resume/><Contact/></main><footer className={`${wrap} flex flex-wrap items-center justify-between gap-4 border-t border-slate-700 py-6 text-xs text-silver`}><a href="#home" className="font-display text-2xl text-platinum">PSR<span className="text-blue-400">.</span></a><span>Data Analytics · Financial Analysis</span><Social/><span>© {new Date().getFullYear()} Prashant Singh Rana</span></footer></div>}
